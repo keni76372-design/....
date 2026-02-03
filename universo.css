@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', cursive;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #0d1b3d, #000);
+}
+
+/* CONTENEDOR */
+.universo {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* PARTÍCULAS */
+.particulas span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: subir 10s linear infinite;
+    opacity: 0.8;
+}
+
+.particulas span:nth-child(1){left:10%;animation-delay:0s;}
+.particulas span:nth-child(2){left:20%;animation-delay:2s;}
+.particulas span:nth-child(3){left:30%;animation-delay:4s;}
+.particulas span:nth-child(4){left:40%;animation-delay:1s;}
+.particulas span:nth-child(5){left:50%;animation-delay:3s;}
+.particulas span:nth-child(6){left:60%;animation-delay:5s;}
+.particulas span:nth-child(7){left:70%;animation-delay:2s;}
+.particulas span:nth-child(8){left:80%;animation-delay:6s;}
+.particulas span:nth-child(9){left:90%;animation-delay:4s;}
+.particulas span:nth-child(10){left:95%;animation-delay:1s;}
+
+/* MINI CORAZONES */
+.mini-corazones span {
+    position: absolute;
+    font-size: 18px;
+    animation: flotar 12s linear infinite;
+    bottom: -40px;
+}
+
+.mini-corazones span:nth-child(1){left:20%;}
+.mini-corazones span:nth-child(2){left:40%;animation-delay:2s;}
+.mini-corazones span:nth-child(3){left:60%;animation-delay:4s;}
+.mini-corazones span:nth-child(4){left:80%;animation-delay:1s;}
+
+/* CORAZÓN NEÓN */
+.corazon-neon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 230px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    background: linear-gradient(135deg, #ff4fd8, #4fc3ff);
+    animation: latido 2s infinite;
+    box-shadow: 0 0 40px #ff4fd8;
+}
+
+/* CORAZÓN SVG NEÓN (CORRECTO) */
+.corazon-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    transform: translate(-50%, -50%);
+    animation: latido 2.2s infinite;
+}
+
+.corazon-svg svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: url(#gradiente);
+    stroke-width: 12;
+    filter: drop-shadow(0 0 25px #ff4fd8)
+            drop-shadow(0 0 45px #4fc3ff);
+}
+
+/* Gradiente neón */
+.corazon-svg svg defs {
+    position: absolute;
+}
+
+/* TEXTO DENTRO */
+.texto-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 20px white;
+}
+
+.texto-centro h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+.texto-centro p {
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+/* LATIDO */
+@keyframes latido {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+/* BOTÓN VOLVER */
+.volver {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    text-decoration: none;
+    z-index: 10;
+    opacity: 0.8;
+}
+
+/* EVITA BLOQUEO DE CLICS */
+.particulas,
+.mini-corazones {
+    pointer-events: none;
+}
+
+/* ANIMACIONES */
+@keyframes latido {
+    0%,100% {
+        transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(-45deg) scale(1.08);
+    }
+}
+
+@keyframes subir {
+    from { bottom: -10px; }
+    to { bottom: 110%; opacity: 0; }
+}
+
+@keyframes flotar {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-900px) scale(1.5);
+        opacity: 0;
+    }
+}
